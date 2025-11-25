@@ -14,6 +14,8 @@ string guessedWord; // This will store the user's progress, e.g., "_ p p _ e"
 
 string wrongGuesses = ""; // To remember the wrong guesses done previously
 
+string CorrectGuesses = ""; // To remember the guessed letter
+
 int lives = 6; // Number of lives the player has before losing
 
 void displayIntro()
@@ -130,19 +132,18 @@ void displayGameState()
 // Takes a letter input from player and updates guessedWord or reduces lives
 void takeInputAndUpdate()
 {
-    char userInput;
-    bool isGuessCorrect = false;
+    string Input;
     cout << "Enter your guess: ";
-    cin >> userInput;
-    userInput = tolower(userInput);
-    // for (int i = 0; i < guessedWord.length(); i++)
-    // {
-    //     if (wrongGuesses[i] == userInput)
-    //     {
-    //         cout << "already wrong previously";
-    //         return;
-    //     }
-    // }
+    cin >> Input;
+    // Input must be EXACTLY 1 character
+    if (Input.length() != 1 || !isalpha(Input[0]))
+    {
+        cout << "Invalid input! Enter a single letter.\n";
+        return;
+    }
+    char userInput = tolower(Input[0]);
+
+    // Check duplicate correct guess
     if (guessedWord.find(userInput) != string::npos)
     {
         cout << "\nYou have already guessed that letter!!!";
@@ -155,6 +156,8 @@ void takeInputAndUpdate()
         return;
     }
 
+    bool isGuessCorrect = false;
+    // Check if input matches any letter in secret word
     for (int i = 0; i < secretWord.length(); i++)
     {
         if (secretWord[i] == userInput)
@@ -163,10 +166,16 @@ void takeInputAndUpdate()
             guessedWord[i] = userInput;
         } // we have already the flag as false so we need to just take care of the true condition
     }
-
+    // Feedback
     if (isGuessCorrect == true)
     {
         cout << "Good guess!";
+        cout << "\nCorrect guesses so far: ";
+        CorrectGuesses += userInput;
+        for (char c : CorrectGuesses)
+        {
+            cout << c << " ";
+        }
     }
     else
     {
